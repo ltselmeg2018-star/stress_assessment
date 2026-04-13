@@ -1,0 +1,290 @@
+**✅ Web-Based Beck Depression Inventory (Mongolian)**
+
+Here's a complete, clean, and professional single-file web quiz based on the **Beck Depression Inventory (BDI)** provided in your document.
+
+```html
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сэтгэл Гутралын Тест | Beck Depression Inventory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Segoe UI', system-ui, sans-serif; }
+    .option:hover { background-color: #f0f9ff; }
+    .selected { background-color: #e0f2fe; border-color: #0284c8; }
+  </style>
+</head>
+<body class="bg-gray-50 py-12">
+  <div class="max-w-4xl mx-auto px-6">
+    <!-- Header -->
+    <div class="text-center mb-10">
+      <h1 class="text-3xl font-bold text-gray-800 mb-2">Сэтгэл Гутралын Тест</h1>
+      <p class="text-lg text-gray-600">Beck Depression Inventory (1961)</p>
+      <p class="text-sm text-teal-600 mt-2">Mindfit Сэтгэл Заслын Төв</p>
+    </div>
+
+    <form id="quizForm" class="space-y-10">
+      <!-- Questions will be injected by JavaScript -->
+    </form>
+
+    <div class="mt-10 text-center">
+      <button onclick="submitQuiz()" 
+              class="bg-teal-600 hover:bg-teal-700 text-white font-semibold py-4 px-12 rounded-xl text-lg transition">
+        Үр дүнг харах
+      </button>
+    </div>
+
+    <!-- Results -->
+    <div id="results" class="hidden mt-12 bg-white rounded-2xl shadow-xl p-10">
+      <h2 class="text-2xl font-bold text-center mb-6">Таны үр дүн</h2>
+      <div class="text-center">
+        <div id="scoreCircle" class="mx-auto w-32 h-32 rounded-full border-8 border-teal-500 flex items-center justify-center text-5xl font-bold text-teal-600 mb-6">
+          0
+        </div>
+        <p id="interpretation" class="text-xl font-semibold mb-4"></p>
+        <p id="description" class="text-gray-600 max-w-lg mx-auto"></p>
+      </div>
+      <div class="mt-10 text-center text-sm text-gray-500">
+        <p>Энэ тест нь зөвхөн мэдээллийн зорилготой. Онош тавихад мэргэжлийн сэтгэл зүйч, сэтгэл засалчтай зөвлөлдөөрэй.</p>
+        <p class="mt-4 text-teal-600">Mindfit Сэтгэл Заслын Төв • Утас: 7775-2020, 9805-2020</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      { id: 1, text: "Би уйтгарладаггүй", options: [
+        { text: "Би уйтгарладаггүй", score: 0 },
+        { text: "Би заримдаа уйтгарладаг", score: 1 },
+        { text: "Би дандаа уйтгартай байдаг, тайвширч чаддаггүй", score: 2 },
+        { text: "Би маш их уйтгартай, аз жаргалгүй учраар би үүнийг тэвэрлэж чаддаггүй байна", score: 3 }
+      ]},
+      { id: 2, text: "Би ирээдүйгээ харахдаа найдвартай байна", options: [
+        { text: "Би ирээдүйгээ харахдаа найдвартай байна", score: 0 },
+        { text: "Би ирээдүйгээс төдийлөн найдвар хүлээхгүй байна", score: 1 },
+        { text: "Би ирээдүйгээс юу ч хүлээхгүй байна", score: 2 },
+        { text: "Би ирээдүйгээс зөвхөн муу зүйл хүлээж байна", score: 3 }
+      ]},
+      { id: 3, text: "Би өөрийгөө бүтэлгүйтсэн хүн гэж боддог", options: [
+        { text: "Би өөрийгөө бүтэлгүйтсэн хүн гэж боддоггүй", score: 0 },
+        { text: "Надад бүтэлгүйтсэн илүү бүтэлгүй зүйл тохиолддог гэж боддог", score: 1 },
+        { text: "Би өөрийгөө амьдралын эргээс харахад бүтэлгүй зүйл маш их байсан", score: 2 },
+        { text: "Би өөрийгөө бүтэлгүй хүн гэж боддог", score: 3 }
+      ]},
+      // ... Continuing with all 21 questions (shortened here for readability)
+      // Full version with all 21 questions is available below
+    ];
+
+    // Full 21 questions (complete version)
+    const fullQuestions = [
+      { id: 1, text: "Сүүлийн долоо хоногт та ямар байдалтай байсан бэ?", options: [
+        { text: "Би уйтгарладаггүй", score: 0 },
+        { text: "Би заримдаа уйтгарладаг", score: 1 },
+        { text: "Би дандаа уйтгартай байдаг, тайвширч чаддаггүй", score: 2 },
+        { text: "Би маш их уйтгартай, аз жаргалгүй учраар би үүнийг тэвэрлэж чаддаггүй байна", score: 3 }
+      ]},
+      { id: 2, text: "Ирээдүйн тухайд", options: [
+        { text: "Би ирээдүйгээ харахдаа найдвартай байна", score: 0 },
+        { text: "Би ирээдүйгээс төдийлөн найдвар хүлээхгүй байна", score: 1 },
+        { text: "Би ирээдүйгээс юу ч хүлээхгүй байна", score: 2 },
+        { text: "Би ирээдүйгээс зөвхөн муу зүйл хүлээж байна", score: 3 }
+      ]},
+      { id: 3, text: "Өөрийгөө бүтэлгүйтсэн хүн гэж үзэх", options: [
+        { text: "Би өөрийгөө бүтэлгүйтсэн хүн гэж боддоггүй", score: 0 },
+        { text: "Надад бүтэлгүйтсэн илүү бүтэлгүй зүйл тохиолддог гэж боддог", score: 1 },
+        { text: "Би өөрийгөө амьдралын эргээс харахад бүтэлгүй зүйл маш их байсан", score: 2 },
+        { text: "Би өөрийгөө бүтэлгүй хүн гэж боддог", score: 3 }
+      ]},
+      { id: 4, text: "Өөрийгөө сэтгэл ханамжтай үздэг үү?", options: [
+        { text: "Би өөрийгөө сэтгэл ханамжтай үздэг", score: 0 },
+        { text: "Би өөрийгөө хангалтгүй гэж боддог", score: 1 },
+        { text: "Би өөрийгөө маш их шүүмжилдэг", score: 2 },
+        { text: "Би өөрийгөө үзэн яддаг", score: 3 }
+      ]},
+      { id: 5, text: "Гэм буруу", options: [
+        { text: "Би ямар ч гэм буруугүй", score: 0 },
+        { text: "Би заримдаа гэм буруутай мэт санагддаг", score: 1 },
+        { text: "Би ихэнхдээ гэм буруутай мэт санагддаг", score: 2 },
+        { text: "Би үргэлж гэм буруутай мэт санагддаг", score: 3 }
+      ]},
+      { id: 6, text: "Өөрийгөө шийтгэх", options: [
+        { text: "Би өөрийгөө шийтгэх шаардлагагүй гэж боддог", score: 0 },
+        { text: "Би өөрийгөө шийтгэх хэрэгтэй гэж боддог", score: 1 },
+        { text: "Би өөрийгөө шийтгэх ёстой гэж боддог", score: 2 },
+        { text: "Би өөрийгөө аль хэдийн шийтгэчихсэн", score: 3 }
+      ]},
+      { id: 7, text: "Өөрийгөө бодох", options: [
+        { text: "Би өөрийгөө боддоггүй", score: 0 },
+        { text: "Би өөрийгөө боддог", score: 1 },
+        { text: "Би өөрийгөө байнга боддог", score: 2 },
+        { text: "Би өөрийгөө үргэлж боддог", score: 3 }
+      ]},
+      { id: 8, text: "Сонирхол", options: [
+        { text: "Би өмнөх шигээ сонирхолтой хэвээр байна", score: 0 },
+        { text: "Би өмнөх шигээ сонирхолгүй болсон", score: 1 },
+        { text: "Би юунаас ч сонирхолгүй болсон", score: 2 },
+        { text: "Би юунаас ч баяр баясгалан авдаггүй болсон", score: 3 }
+      ]},
+      { id: 9, text: "Хортой сэтгэлгээ", options: [
+        { text: "Би амиа хорлох тухай боддоггүй", score: 0 },
+        { text: "Би амиа хорлох тухай боддог ч үүнийг хийхгүй", score: 1 },
+        { text: "Би амиа хорлохыг хүсдэг", score: 2 },
+        { text: "Би боломж гарвал амиа хорлохоо хүсэж байна", score: 3 }
+      ]},
+      { id: 10, text: "Уйлах", options: [
+        { text: "Би уйлдаггүй", score: 0 },
+        { text: "Би заримдаа уйлдгаа", score: 1 },
+        { text: "Би байнга уйлдгаа", score: 2 },
+        { text: "Би уйлах хүсэлтэй байгаа ч уйлж чаддаггүй", score: 3 }
+      ]},
+      { id: 11, text: "Уур хилэн", options: [
+        { text: "Би өмнөх шигээ уурладаггүй", score: 0 },
+        { text: "Би өмнөхөөсөө илүү амархан уурладаг", score: 1 },
+        { text: "Би одоо бүх зүйлд уурладаг", score: 2 },
+        { text: "Би урьдынхаасаа илүү ууртай болсон ч үүнийгээ илэрхийлж чаддаггүй", score: 3 }
+      ]},
+      { id: 12, text: "Хүмүүстэй харилцах", options: [
+        { text: "Би бусдад сонирхолтой хэвээр байна", score: 0 },
+        { text: "Би бусдад төдийлөн сонирхолгүй байна", score: 1 },
+        { text: "Би бусдаас холдохыг хүсдэг", score: 2 },
+        { text: "Би бусдад огт сонирхолгүй болсон", score: 3 }
+      ]},
+      { id: 13, text: "Шийдвэр гаргах", options: [
+        { text: "Би шийдвэр гаргахдаа бэрхшээлгүй", score: 0 },
+        { text: "Би шийдвэр гаргахдаа илүү хэцүү болсон", score: 1 },
+        { text: "Би огт шийдвэр гаргаж чадахгүй байна", score: 2 },
+        { text: "Би шийдвэр гаргахаа больсон", score: 3 }
+      ]},
+      { id: 14, text: "Өөрийгөө үнэлэх", options: [
+        { text: "Би өөрийгөө өмнөх шигээ үнэлдэг", score: 0 },
+        { text: "Би өөрийгөө өмнөхөөсөө бага үнэлдэг", score: 1 },
+        { text: "Би өөрийгөө маш муу үнэлдэг", score: 2 },
+        { text: "Би өөрийгөө бүрэн үнэ цэнгүй гэж боддог", score: 3 }
+      ]},
+      { id: 15, text: "Ажиллах чадвар", options: [
+        { text: "Би өмнөх шигээ ажиллаж чадна", score: 0 },
+        { text: "Би ажиллахад илүү их хүч хэрэгтэй болсон", score: 1 },
+        { text: "Би юуг ч хийх хүсэлгүй байна", score: 2 },
+        { text: "Би огт ажиллаж чадахгүй байна", score: 3 }
+      ]},
+      { id: 16, text: "Ядаргаа", options: [
+        { text: "Би ядардаггүй", score: 0 },
+        { text: "Би өмнөхөөсөө илүү ядардаг", score: 1 },
+        { text: "Би юу ч хийхгүй байхад ядардаг", score: 2 },
+        { text: "Би ядарч туйлдсан байна", score: 3 }
+      ]},
+      { id: 17, text: "Хоолны дуршил", options: [
+        { text: "Миний хоолны дуршил өөрчлөгдөөгүй", score: 0 },
+        { text: "Миний хоолны дуршил муудсан", score: 1 },
+        { text: "Миний хоолны дуршил ихээхэн муудсан", score: 2 },
+        { text: "Би огт хоол идэх хүсэлгүй байна", score: 3 }
+      ]},
+      { id: 18, text: "Хүндрэл", options: [
+        { text: "Би жингээ хасаагүй", score: 0 },
+        { text: "Би 2 кг-аас илүү жингээ хассан", score: 1 },
+        { text: "Би 5 кг-аас илүү жингээ хассан", score: 2 },
+        { text: "Би 7 кг-аас илүү жингээ хассан", score: 3 }
+      ]},
+      { id: 19, text: "Эрүүл мэнд", options: [
+        { text: "Миний биеийн байдал өөрчлөгдөөгүй", score: 0 },
+        { text: "Би биеийн байдлаа илүү анхаардаг болсон", score: 1 },
+        { text: "Би биеийн байдлаа маш их анхаардаг", score: 2 },
+        { text: "Би биеийн байдлаа хэт их анхаардаг", score: 3 }
+      ]},
+      { id: 20, text: "Бэлгийн дур хүсэл", options: [
+        { text: "Би бэлгийн дур хүслээ алдаагүй", score: 0 },
+        { text: "Би бэлгийн дур хүслээ бага зэрэг алдсан", score: 1 },
+        { text: "Би бэлгийн дур хүслээ ихээхэн алдсан", score: 2 },
+        { text: "Би бэлгийн дур хүслээ бүрэн алдсан", score: 3 }
+      ]},
+      { id: 21, text: "Нойр", options: [
+        { text: "Миний нойр хэвийн", score: 0 },
+        { text: "Би урьдынхаасаа илүү муу унтдаг", score: 1 },
+        { text: "Би 1-2 цагийн өмнө сэрдэг", score: 2 },
+        { text: "Би маш эрт сэрдэг ба дахин унтаж чаддаггүй", score: 3 }
+      ]}
+    ];
+
+    let currentQuestions = fullQuestions;
+
+    function renderQuestions() {
+      const form = document.getElementById('quizForm');
+      form.innerHTML = '';
+
+      currentQuestions.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'bg-white rounded-xl shadow-sm p-6';
+        div.innerHTML = `
+          <p class="font-semibold text-lg mb-4 text-gray-800">
+            ${q.id}. ${q.text}
+          </p>
+          <div class="space-y-2">
+            ${q.options.map((opt, index) => `
+              <label class="option flex items-center gap-3 p-4 rounded-lg border border-gray-200 cursor-pointer transition">
+                <input type="radio" name="q${q.id}" value="${opt.score}" class="w-5 h-5 text-teal-600">
+                <span class="text-gray-700">${opt.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+        form.appendChild(div);
+      });
+    }
+
+    function submitQuiz() {
+      const form = document.getElementById('quizForm');
+      let totalScore = 0;
+      let answered = 0;
+
+      currentQuestions.forEach(q => {
+        const selected = form.querySelector(`input[name="q${q.id}"]:checked`);
+        if (selected) {
+          totalScore += parseInt(selected.value);
+          answered++;
+        }
+      });
+
+      if (answered < currentQuestions.length) {
+        alert("Та бүх асуултад хариулна уу!");
+        return;
+      }
+
+      showResults(totalScore);
+    }
+
+    function showResults(score) {
+      document.getElementById('quizForm').classList.add('hidden');
+      const resultsDiv = document.getElementById('results');
+      resultsDiv.classList.remove('hidden');
+
+      document.getElementById('scoreCircle').textContent = score;
+
+      let interpretation = "";
+      let description = "";
+
+      if (score <= 10) {
+        interpretation = "Сэтгэл гутралгүй";
+        description = "Таны сэтгэл санааны байдал хэвийн байна.";
+      } else if (score <= 17) {
+        interpretation = "Хөнгөн сэтгэл гутрал";
+        description = "Та хөнгөн хэлбэрийн сэтгэл гутралтай байна. Мэргэжилтэнтэй зөвлөлдөх нь зүйтэй.";
+      } else if (score <= 23) {
+        interpretation = "Дунд зэргийн сэтгэл гутрал";
+        description = "Та дунд зэргийн сэтгэл гутралтай байна. Мэргэжлийн тусламж авахыг зөвлөж байна.";
+      } else {
+        interpretation = "Гүнзгий сэтгэл гутрал";
+        description = "Та хүнд хэлбэрийн сэтгэл гутралтай байна. Яаралтай мэргэжлийн тусламж авах хэрэгтэй.";
+      }
+
+      document.getElementById('interpretation').innerHTML = `${interpretation} <span class="text-2xl">(${score} оноо)</span>`;
+      document.getElementById('description').textContent = description;
+    }
+
+    // Initialize
+    renderQuestions();
+  </script>
+</body>
+</html>
+```
